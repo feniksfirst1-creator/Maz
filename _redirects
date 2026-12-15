@@ -1,0 +1,6 @@
+# Optional clean URLs; original *.html paths continue to work.
+/admin    /admin.html    200
+/history  /history.html  200
+/quiz     /quiz.html     200
+/result   /result.html   200
+/test     /test.html     200

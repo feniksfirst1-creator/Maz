@@ -1,0 +1,17 @@
+{
+  "name": "innc-games-testing",
+  "version": "6.0.0",
+  "private": true,
+  "description": "INNC GAMES — центр тестирования (статический фронтенд + Netlify Functions)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/run.mjs",
+    "dev": "node scripts/dev.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

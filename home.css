@@ -1,0 +1,183 @@
+/* INNC GAMES — главная страница: общая структура + 7 вариантов оформления */
+.home{display:grid;gap:30px}
+.home>.alert{margin:0}
+.resume-bar{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 18px;border:1px solid rgba(var(--brand-rgb),.45);background:rgba(var(--brand-rgb),.1);border-radius:16px}
+.resume-bar b{display:block}.resume-bar span{color:var(--muted);font-size:13px}
+.h-hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:30px;align-items:center;padding:46px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(180deg,var(--shell1),var(--shell2));box-shadow:var(--shadow)}
+.h-copy h1{font-size:clamp(32px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;margin:10px 0 14px;max-width:16em}
+.h-copy p{color:var(--muted);max-width:640px;font-size:16px;margin:0}
+.h-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.h-cta .button-like{padding:14px 20px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0}
+.chips li{padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(var(--ov),.035);color:var(--text2);font-size:13px}
+.h-panel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.h-stat{padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(var(--ov),.03)}
+.h-stat b{display:block;font-size:32px;line-height:1.1;letter-spacing:-.02em;background:linear-gradient(135deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-stat span{color:var(--muted);font-size:12px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mode-card{position:relative;display:flex;flex-direction:column;gap:6px;min-height:230px;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(var(--ov),.05),rgba(var(--ov),.018));transition:transform .2s,border-color .2s,box-shadow .2s}
+.mode-card:hover,.mode-card:focus-visible{transform:translateY(-4px);border-color:rgba(var(--brand-rgb),.65);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.mode-num{position:absolute;right:18px;top:16px;font-weight:800;font-size:12px;color:var(--muted2);letter-spacing:.1em}
+.mode-icon{font-size:32px;line-height:1}
+.mode-card h3{margin:10px 0 2px;font-size:20px}
+.mode-card p{margin:0;color:var(--muted);font-size:14px}
+.mode-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:14px}
+.mode-meta i{font-style:normal;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(var(--brand-rgb),.14);color:var(--brand-soft)}
+.mode-go{font-weight:900;color:var(--brand-soft);margin-top:6px;font-size:13px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;padding:20px;border:1px solid var(--line);border-radius:18px;background:rgba(var(--ov),.025)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:var(--on-brand);font-weight:900;margin-bottom:12px}
+.steps b{display:block;margin-bottom:4px}.steps span{color:var(--muted);font-size:14px}
+.h-faq details{border:1px solid var(--line);border-radius:14px;padding:0 16px;margin-bottom:8px;background:rgba(var(--ov),.025)}
+.h-faq summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.h-faq summary::-webkit-details-marker{display:none}
+.h-faq summary::after{content:"+";color:var(--brand-soft);font-size:20px;line-height:1}
+.h-faq details[open] summary::after{content:"−"}
+.h-faq p{color:var(--muted);margin:0 0 14px}
+.home .secondary{margin-top:0}
+
+/* ── 2. AURORA — центрированный герой, стекло ── */
+[data-design=aurora] .h-hero{grid-template-columns:1fr;text-align:center;justify-items:center;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:56px 40px}
+[data-design=aurora] .h-copy h1{margin-inline:auto;background:linear-gradient(120deg,#fff 10%,var(--brand) 55%,var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design=aurora] .h-copy p{margin-inline:auto}
+[data-design=aurora] .h-cta,[data-design=aurora] .chips{justify-content:center}
+[data-design=aurora] .h-panel{grid-template-columns:repeat(4,1fr);width:100%}
+[data-design=aurora] .mode-card,[data-design=aurora] .h-stat,[data-design=aurora] .steps li{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(var(--ov),.055);border-color:rgba(var(--ov),.13)}
+[data-design=aurora] .mode-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+
+/* ── 3. LIGHT — светлый, чистый, компактный герой ── */
+[data-design=light] .h-hero{grid-template-columns:1fr;text-align:center;justify-items:center;padding:56px 40px}
+[data-design=light] .h-copy h1{margin-inline:auto}[data-design=light] .h-copy p{margin-inline:auto}
+[data-design=light] .h-cta,[data-design=light] .chips{justify-content:center}
+[data-design=light] .h-panel{grid-template-columns:repeat(4,1fr);width:100%;margin-top:6px}
+[data-design=light] .mode-card{background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.06)}
+[data-design=light] .mode-card:hover{box-shadow:0 14px 40px rgba(79,70,229,.16)}
+[data-design=light] .h-stat,[data-design=light] .steps li,[data-design=light] .h-faq details{background:#fff}
+[data-design=light] .chips li{background:#fff}
+
+/* ── 4. CYBER — неон, сетка, срезанные углы ── */
+[data-design=cyber] .h-hero,[data-design=cyber] .h-stat,[data-design=cyber] .steps li,[data-design=cyber] .h-faq details,[data-design=cyber] .resume-bar{border-radius:4px}
+[data-design=cyber] .h-hero{clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));border-color:rgba(var(--brand-rgb),.35)}
+[data-design=cyber] .eyebrow{color:var(--brand)}
+[data-design=cyber] .h-copy h1{text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(28px,4.4vw,50px)}
+[data-design=cyber] .h-copy h1::after{content:"_";color:var(--brand2);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+[data-design=cyber] .chips li{border-radius:0;border-color:rgba(var(--brand-rgb),.3);font-family:var(--font-head);font-size:12px}
+[data-design=cyber] .mode-card{border-radius:0;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));background:linear-gradient(160deg,rgba(var(--brand-rgb),.07),rgba(var(--brand2-rgb),.05))}
+[data-design=cyber] .mode-num{font-size:34px;font-family:var(--font-head);color:rgba(var(--brand-rgb),.35);top:10px;right:26px}
+[data-design=cyber] .mode-meta i{border-radius:0;background:transparent;border:1px solid rgba(var(--brand-rgb),.4)}
+[data-design=cyber] .steps li::before{border-radius:0;background:var(--brand2);color:#fff}
+
+/* ── 5. TERMINAL — окно консоли, режимы как команды ── */
+[data-design=terminal] .h-hero{grid-template-columns:1fr;padding:0;overflow:hidden;border-radius:8px}
+[data-design=terminal] .h-hero::before{content:"● ● ●   innc-games — bash";display:block;padding:10px 16px;border-bottom:1px solid var(--line);background:rgba(var(--brand-rgb),.07);color:var(--muted);font-size:12px;letter-spacing:.1em}
+[data-design=terminal] .h-copy{padding:30px 34px 10px}
+[data-design=terminal] .eyebrow::before{content:"$ ";color:var(--brand)}
+[data-design=terminal] .h-copy h1{font-size:clamp(24px,3.6vw,40px);letter-spacing:0;max-width:none}
+[data-design=terminal] .h-copy h1::after{content:"█";color:var(--brand);margin-left:6px;animation:blink 1s steps(1) infinite}
+[data-design=terminal] .h-panel{grid-template-columns:repeat(4,1fr);padding:10px 34px 30px}
+[data-design=terminal] .h-stat,[data-design=terminal] .chips li,[data-design=terminal] .steps li,[data-design=terminal] .h-faq details,[data-design=terminal] .resume-bar{border-radius:2px}
+[data-design=terminal] .modes{grid-template-columns:1fr;gap:10px}
+[data-design=terminal] .mode-card{min-height:0;border-radius:2px;display:grid;grid-template-columns:auto 1fr auto;column-gap:16px;align-items:center;padding:16px 20px}
+[data-design=terminal] .mode-card::before{content:"$ ./start --mode=" attr(data-mode);grid-column:1/-1;color:var(--brand);font-size:12px;margin-bottom:6px}
+[data-design=terminal] .mode-num,[data-design=terminal] .mode-icon{display:none}
+[data-design=terminal] .mode-card h3{grid-column:1;margin:0}[data-design=terminal] .mode-card p{grid-column:2}
+[data-design=terminal] .mode-meta{grid-column:1/-1;padding-top:8px}[data-design=terminal] .mode-go{grid-column:3;grid-row:2;margin:0}
+[data-design=terminal] .mode-meta i{border-radius:0;background:transparent;border:1px dashed var(--line)}
+[data-design=terminal] .steps li::before{border-radius:0;content:"[" counter(s) "]";background:none;color:var(--brand);width:auto;height:auto;display:block}
+
+/* ── 6. EDITORIAL — тёплая бумага, serif, режимы списком ── */
+[data-design=editorial] .h-hero{grid-template-columns:1fr;background:none;border:0;border-bottom:3px double var(--line);border-radius:0;box-shadow:none;padding:36px 0 40px}
+[data-design=editorial] .h-copy h1{font-size:clamp(38px,7vw,84px);letter-spacing:-.03em;font-weight:700;max-width:12em}
+[data-design=editorial] .h-copy p{font-size:18px;font-family:var(--font-head)}
+[data-design=editorial] .h-panel{grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);margin-top:10px}
+[data-design=editorial] .h-stat{border:0;border-right:1px solid var(--line);border-radius:0;background:none;padding:18px 16px}
+[data-design=editorial] .h-stat:last-child{border-right:0}
+[data-design=editorial] .h-stat b{font-family:var(--font-head);font-size:40px;background:none;color:var(--brand);-webkit-text-fill-color:currentColor}
+[data-design=editorial] .chips li{border-radius:0;background:none;border-color:var(--line);font-style:italic;font-family:var(--font-head)}
+[data-design=editorial] .modes{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+[data-design=editorial] .mode-card{min-height:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;display:grid;grid-template-columns:70px 1fr auto;grid-template-areas:"num title go" "num desc meta";column-gap:20px;align-items:baseline;padding:24px 4px}
+[data-design=editorial] .mode-card:hover{transform:none;box-shadow:none;background:rgba(var(--brand-rgb),.06)}
+[data-design=editorial] .mode-num{position:static;grid-area:num;font-family:var(--font-head);font-size:38px;color:var(--brand);letter-spacing:0}
+[data-design=editorial] .mode-icon{display:none}
+[data-design=editorial] .mode-card h3{grid-area:title;margin:0;font-size:26px}
+[data-design=editorial] .mode-card p{grid-area:desc;max-width:56ch}
+[data-design=editorial] .mode-meta{grid-area:meta;padding:0;justify-content:flex-end}
+[data-design=editorial] .mode-go{grid-area:go;justify-self:end;margin:0}
+[data-design=editorial] .mode-meta i{border-radius:0;background:none;border:1px solid var(--line);color:var(--text2)}
+[data-design=editorial] .steps li,[data-design=editorial] .h-faq details{border-radius:0;background:none}
+[data-design=editorial] .steps li::before{border-radius:50%;font-family:var(--font-head)}
+
+/* ── 7. SUNSET — закат, бенто-сетка режимов ── */
+[data-design=sunset] .h-copy h1{background:linear-gradient(110deg,#fff 0%,var(--brand-soft) 35%,var(--brand) 60%,var(--brand2) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design=sunset] .h-hero{border-radius:34px}
+[data-design=sunset] .modes{grid-template-columns:1.2fr 1fr;grid-template-rows:repeat(2,auto);gap:14px}
+[data-design=sunset] .mode-card:first-child{grid-row:1/3;min-height:380px;background:linear-gradient(160deg,rgba(var(--brand-rgb),.28),rgba(var(--brand2-rgb),.16) 60%,rgba(var(--ov),.02));border-color:rgba(var(--brand-rgb),.4)}
+[data-design=sunset] .mode-card:first-child .mode-icon{font-size:56px}[data-design=sunset] .mode-card:first-child h3{font-size:28px}
+[data-design=sunset] .mode-card{border-radius:26px}
+[data-design=sunset] .mode-card:not(:first-child){min-height:0}
+
+@media(max-width:900px){
+  .h-hero{grid-template-columns:1fr;padding:28px 22px}
+  .modes,.steps{grid-template-columns:1fr}
+  [data-design=aurora] .h-panel,[data-design=light] .h-panel,[data-design=editorial] .h-panel,[data-design=terminal] .h-panel{grid-template-columns:1fr 1fr}
+  [data-design=terminal] .h-panel{padding:10px 18px 24px}[data-design=terminal] .h-copy{padding:22px 18px 6px}
+  [data-design=editorial] .h-stat:nth-child(2){border-right:0}
+  [data-design=editorial] .mode-card{grid-template-columns:46px 1fr;grid-template-areas:"num title" "num desc" "num meta" "num go"}
+  [data-design=editorial] .mode-meta{justify-content:flex-start;padding-top:8px}[data-design=editorial] .mode-go{justify-self:start}
+  [data-design=terminal] .mode-card{grid-template-columns:1fr}[data-design=terminal] .mode-card p,[data-design=terminal] .mode-go{grid-column:1;grid-row:auto}
+  [data-design=sunset] .modes{grid-template-columns:1fr;grid-template-rows:none}[data-design=sunset] .mode-card:first-child{grid-row:auto;min-height:260px}
+  .resume-bar{flex-direction:column;align-items:flex-start}
+}
+
+/* ── 8. OCEAN — режимы широкими строками-карточками ── */
+[data-design=ocean] .h-hero{grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);background:linear-gradient(135deg,rgba(var(--brand-rgb),.16),var(--shell2) 55%)}
+[data-design=ocean] .h-panel{grid-template-columns:1fr}
+[data-design=ocean] .h-stat{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-radius:14px}
+[data-design=ocean] .h-stat b{font-size:28px;min-width:76px}
+[data-design=ocean] .modes{grid-template-columns:1fr}
+[data-design=ocean] .mode-card{min-height:0;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"icon title go" "icon desc meta";column-gap:18px;align-items:center;padding:20px 24px;border-radius:18px}
+[data-design=ocean] .mode-card:hover{transform:translateX(6px)}
+[data-design=ocean] .mode-icon{grid-area:icon;font-size:38px}[data-design=ocean] .mode-card h3{grid-area:title;margin:0}[data-design=ocean] .mode-card p{grid-area:desc}
+[data-design=ocean] .mode-meta{grid-area:meta;padding:0;justify-content:flex-end}[data-design=ocean] .mode-go{grid-area:go;justify-self:end;margin:0}[data-design=ocean] .mode-num{display:none}
+
+/* ── 9. FOREST — круглые формы, статистика слева ── */
+[data-design=forest] .h-hero{grid-template-columns:minmax(240px,.75fr) minmax(0,1.5fr);border-radius:44px}
+[data-design=forest] .h-panel{order:-1}
+[data-design=forest] .h-stat{border-radius:26px;padding:20px}
+[data-design=forest] .chips li,[data-design=forest] .button-like{border-radius:999px}
+[data-design=forest] .mode-card{border-radius:36px;align-items:center;text-align:center}
+[data-design=forest] .mode-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgba(var(--brand-rgb),.16);font-size:34px}
+[data-design=forest] .mode-meta{justify-content:center}[data-design=forest] .steps li,[data-design=forest] .h-faq details{border-radius:26px}
+
+/* ── 10. MONO — брутализм ── */
+[data-design=mono] .h-hero{border:3px solid #0a0a0a;border-radius:0;box-shadow:10px 10px 0 #0a0a0a;background:#fff}
+[data-design=mono] .h-copy h1{text-transform:uppercase;letter-spacing:-.04em;line-height:.98}
+[data-design=mono] .eyebrow{background:#0a0a0a;color:#ffd60a;display:inline-block;padding:4px 10px}
+[data-design=mono] .h-stat{border:2px solid #0a0a0a;border-radius:0;background:#ffd60a;box-shadow:4px 4px 0 #0a0a0a}
+[data-design=mono] .h-stat b{background:none;-webkit-text-fill-color:#0a0a0a;color:#0a0a0a}
+[data-design=mono] .h-stat span{color:#0a0a0a}
+[data-design=mono] .chips li{border:2px solid #0a0a0a;border-radius:0;background:#fff;font-weight:700}
+[data-design=mono] .mode-card{border:3px solid #0a0a0a;border-radius:0;background:#fff;box-shadow:6px 6px 0 #0a0a0a}
+[data-design=mono] .mode-card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 #0a0a0a;border-color:#0a0a0a}
+[data-design=mono] .mode-meta i{border-radius:0;background:#ffd60a;color:#0a0a0a;border:2px solid #0a0a0a}
+[data-design=mono] .mode-go{color:#0a0a0a;text-decoration:underline}
+[data-design=mono] .steps li,[data-design=mono] .h-faq details,[data-design=mono] .resume-bar{border:2px solid #0a0a0a;border-radius:0;background:#fff}
+[data-design=mono] .steps li::before{border-radius:0;background:#0a0a0a;color:#ffd60a}
+
+/* ── 11. ROSE — мягкий, центрированный ── */
+[data-design=rose] .h-hero{grid-template-columns:1fr;text-align:center;justify-items:center;border-radius:44px;padding:56px 40px}
+[data-design=rose] .h-copy h1{margin-inline:auto;background:linear-gradient(110deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-design=rose] .h-copy p{margin-inline:auto}[data-design=rose] .h-cta,[data-design=rose] .chips{justify-content:center}
+[data-design=rose] .h-panel{grid-template-columns:repeat(4,1fr);width:100%}
+[data-design=rose] .h-stat{border-radius:999px;text-align:center;background:#fff;padding:14px 10px}
+[data-design=rose] .mode-card{border-radius:32px;background:#fff;box-shadow:0 10px 30px rgba(190,60,110,.1)}
+[data-design=rose] .chips li{border-radius:999px;background:#fff}[data-design=rose] .button-like{border-radius:999px}[data-design=rose] .button-like:not(.primary){background:#fff}
+[data-design=rose] .steps li,[data-design=rose] .h-faq details{border-radius:24px;background:#fff}
+@media(max-width:900px){
+  [data-design=ocean] .h-hero,[data-design=forest] .h-hero{grid-template-columns:1fr}
+  [data-design=forest] .h-panel{order:0}
+  [data-design=rose] .h-panel{grid-template-columns:1fr 1fr}[data-design=rose] .h-stat{border-radius:22px}
+  [data-design=ocean] .mode-card{grid-template-columns:auto 1fr;grid-template-areas:"icon title" "icon desc" "meta meta" "go go"}
+  [data-design=ocean] .mode-meta{justify-content:flex-start;padding-top:10px}[data-design=ocean] .mode-go{justify-self:start}
+}
